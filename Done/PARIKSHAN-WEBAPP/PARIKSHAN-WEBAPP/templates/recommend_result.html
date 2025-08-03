@@ -1,0 +1,102 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container pt-5">
+    <h3 class="title">
+        🔍 Prediction Results | फसल एवं उर्वरक पूर्वानुमान  
+    </h3>
+
+    <div class="prediction-card">
+        <h3>  
+            <b>Result (निष्कर्ष): <span class="prediction-text">{{ result }}</span></b>
+        </h3>
+
+        <p class="info-text">
+            🎯 This prediction is based on your soil data. Proper nutrient balance can improve crop yield. 🌱  
+            🎯 यह पूर्वानुमान आपके मिट्टी डेटा पर आधारित है। सही पोषक तत्व संतुलन से फसल उत्पादन बेहतर हो सकता है।  
+        </p>
+
+        <!-- Buttons Section -->
+        <div class="button-group">
+            <a href="/" class="back-button">🔙 Back to Home</a>
+            <a href="/crop-recommendation" class="recommendation-button">🌾 Crop Recommendation</a>
+            <a href="/fertilizer-recommendation" class="fertilizer-button">🧪 Fertilizer Recommendation</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container { text-align: center; }
+    
+    .title {
+        font-size: 28px;
+        text-transform: uppercase;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    .prediction-card {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        width: 60%;
+        margin: auto;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    .prediction-card:hover { transform: scale(1.05); }
+
+    .prediction-text {
+        color: #28a745;
+        font-size: 22px;
+    }
+
+    .info-text {
+        color: #555;
+        font-size: 16px;
+        margin-top: 10px;
+    }
+
+    .button-group {
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .back-button,
+    .recommendation-button,
+    .fertilizer-button {
+        display: inline-block;
+        padding: 14px 28px;
+        font-size: 18px;
+        border-radius: 10px;
+        font-weight: bold;
+        text-decoration: none;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        transition: 0.3s ease-in-out;
+    }
+
+    .back-button {
+        background: #28a745;
+        color: white;
+    }
+    .back-button:hover { background: #218838; }
+
+    .recommendation-button {
+        background: #007bff;
+        color: white;
+    }
+    .recommendation-button:hover { background: #0056b3; }
+
+    .fertilizer-button {
+        background: #ff9800;
+        color: white;
+    }
+    .fertilizer-button:hover { background: #e68900; }
+
+</style>
+
+{% endblock %}

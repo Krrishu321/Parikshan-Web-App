@@ -1,0 +1,105 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container pt-4">
+    <h1 class="text-center" style="color: #32de14; font-size: 2rem;">
+        🌱 Fertilizer Recommendation System (सही उर्वरक का सुझाव)
+    </h1>
+    <p class="text-center pt-2" style="font-size: 1.1rem;">
+        "💡 Confused about choosing the right fertilizer? Just enter your soil and crop details and our AI will suggest the most suitable fertilizer.<br>                                                  
+        (सही उर्वरक चुनने में उलझन है? बस अपनी मिट्टी और फसल का विवरण भरें और हमारा AI आपको सबसे उपयुक्त उर्वरक सुझाएगा!)"
+    </p>
+    <br><br>
+</div>
+
+<div class="container mt-3">
+    <div class="row align-items-center">
+        
+        <!-- Image Section -->
+        <div class="col-md-5 text-center">
+            <h3 style="color: #228B22; font-weight: bold;">🌾 Healthy Soil, Better Crops!<br> (स्वस्थ मिट्टी, बेहतर फसल!)</h3>
+            <img src="./static/images/upload-img.jpg" 
+                style="width: 100%; max-width: 450px; height: auto; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);">
+            <p style="color: #666; font-size: 14px; margin-top: 10px; font-style: italic;">
+                🌍 "Good soil = Good yield! (अच्छी मिट्टी = अच्छा उत्पादन!)"
+            </p>
+        </div>
+
+        <!-- Form Section -->
+        <div class="col-md-7">
+            <form action="/fertilizer-recommendation" method="POST" 
+                style="padding: 15px; border-radius: 8px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.15); background-color: #f9f9f9;">
+
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    
+                    <!-- Soil Temperature -->
+                    <label for="temperature">🌡️ Soil Temperature (°C) - (मिट्टी का तापमान)</label>
+                    <input type="number" min="0" step="any" name="temperature" required 
+                        placeholder="Enter temperature (°C) - (तापमान दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 20-30°C for optimal growth. (सर्वोत्तम सीमा: 20-30°C फसल की अच्छी वृद्धि के लिए)</small>
+
+                    <!-- Soil Humidity -->
+                    <label for="humidity">💧 Soil Humidity (%) - (मिट्टी की नमी)</label>
+                    <input type="number" min="0" step="any" name="humidity" required 
+                        placeholder="Enter humidity (%) - (नमी दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 60-80% for healthy crops. (सर्वोत्तम सीमा: 60-80% स्वस्थ फसलों के लिए)</small>
+
+                    <!-- Soil Moisture -->
+                    <label for="moisture">🌱 Soil Moisture (%) - (मिट्टी की नमी सामग्री)</label>
+                    <input type="number" min="0" step="any" name="moisture" required 
+                        placeholder="Enter soil moisture (%) - (मिट्टी की नमी दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 50-70% for proper nutrient absorption. (सर्वोत्तम सीमा: 50-70% सही पोषक तत्व अवशोषण के लिए)</small>
+
+                    <!-- Nitrogen -->
+                    <label for="N">🧪 Nitrogen (mg/kg) - (नाइट्रोजन सामग्री)</label>
+                    <input type="number" min="0" name="N" required 
+                        placeholder="Enter nitrogen (mg/kg) - (नाइट्रोजन दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 20-50 mg/kg for leafy growth. (सर्वोत्तम सीमा: 20-50 mg/kg पत्तेदार वृद्धि के लिए)</small>
+
+                    <!-- Phosphorus -->
+                    <label for="P">🔬 Phosphorus (mg/kg) - (फॉस्फोरस सामग्री)</label>
+                    <input type="number" min="0" name="P" required 
+                        placeholder="Enter phosphorus (mg/kg) - (फॉस्फोरस दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 15-40 mg/kg for root strength. (सर्वोत्तम सीमा: 15-40 mg/kg जड़ों की मजबूती के लिए)</small>
+
+                    <!-- Potassium -->
+                    <label for="K">🧂 Potassium (mg/kg) - (पोटैशियम सामग्री)</label>
+                    <input type="number" min="0" name="K" required 
+                        placeholder="Enter potassium (mg/kg) - (पोटैशियम दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 30-60 mg/kg for disease resistance. (सर्वोत्तम सीमा: 30-60 mg/kg रोग प्रतिरोधक क्षमता के लिए)</small>
+
+                    <!-- Soil Type -->
+                    <label for="soil">🌍 Soil Type (मिट्टी का प्रकार)</label>
+                    <select name="soil" class="form-control" required>
+                        {% for i, soil in soil_types %}
+                        <option value="{{i}}">{{soil}}</option>
+                        {% endfor %}
+                    </select>
+                    <small style="color: #777;">📌 Choose soil type for accurate results. (सही परिणाम के लिए मिट्टी का प्रकार चुनें)</small>
+
+                    <!-- Crop Type -->
+                    <label for="crop">🌾 Crop Type (फसल का प्रकार)</label>
+                    <select name="crop" class="form-control" required>
+                        {% for i, crop in crop_types %}
+                        <option value="{{i}}">{{crop}}</option>
+                        {% endfor %}
+                    </select>
+                    <small style="color: #777;">📌 Each crop has unique nutrient needs. (हर फसल की अलग पोषण आवश्यकताएँ होती हैं)</small>
+
+                    <!-- Submit Button with Hover Effect -->
+                    <div class="text-center mt-2">
+                        <button type="submit" class="btn btn-success btn-lg"
+                            style="transition: 0.3s; padding: 12px 24px; font-size: 18px; font-weight: bold; border-radius: 8px;"
+                            onmouseover="this.style.backgroundColor='#28a745'; this.style.transform='scale(1.05)';"
+                            onmouseout="this.style.backgroundColor='#32de14'; this.style.transform='scale(1)';">
+                            📋 Get Recommendation (सुझाव प्राप्त करें)
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

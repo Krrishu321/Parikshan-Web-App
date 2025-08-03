@@ -1,0 +1,83 @@
+{% extends "index.html" %}
+{% block content %}
+
+<br><br>
+
+<div class="container pt-5">
+    <h3 style="width: 80%; margin: 20px auto; text-align: center; text-transform: uppercase; font-weight: bold; color: #007bff;">
+        🔍 Prediction Result | अनुमान परिणाम
+    </h3>
+
+    <div style="width: 90%; margin: auto; text-align: center;">
+        <!-- Displaying the uploaded image -->
+        <img src="{{ url_for('send_file', filename=image_file_name) }}" 
+             alt="Uploaded Image" 
+             style="max-width: 100%; max-height: 450px; margin: 30px 0; border-radius: 12px; 
+             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); border: 2px solid #ddd;">
+        
+        <p style="font-style: italic; color: #555; font-size: 16px;">
+            📂 <b>File Name | फ़ाइल का नाम:</b> {{ image_file_name }}
+        </p>
+
+        <h3 style="margin-top: 40px; font-size: 26px;">
+            <b>Prediction | अनुमान: <span style="color: #28a745;">{{ result }}</span></b>
+        </h3>
+
+        <p style="color: #666; font-size: 16px; margin-top: 10px;">
+            🎯 यह अनुमान आपके द्वारा अपलोड की गई छवि पर आधारित है।<br>
+            स्पष्ट और अच्छी रोशनी वाली छवियाँ अपलोड करें सही परिणाम के लिए। 📸 <br>  
+            (This prediction is based on the provided image. Upload clear and well-lit images for accurate results.)
+        </p>
+
+        <br>
+        <div class="prediction text-center">
+            <a href="/" class="btn btn-primary wow fadeInDown" data-wow-delay="2000"
+               style="padding: 14px 28px; font-size: 18px; border-radius: 10px; font-weight: bold; 
+               box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4); text-transform: uppercase;">
+                🔙 वापस जाएं | Back to Home
+            </a>
+        </div>
+    </div>
+
+    <br><br>
+
+    <h2 class="text-center mt-5">🦠 Disease Predictions for <span style="color: #007bff;">{{ crop|capitalize }}</span></h2>
+    
+    <div class="table-responsive mt-4" style="width: 90%; margin: auto;">
+        <table class="table table-bordered table-hover text-center">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Disease</th>
+                    <th>Confidence</th>
+                    <th>Accuracy Bar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for label, confidence in predictions %}
+                <tr>
+                    <td><b>{{ label.replace("_", " ") }}</b></td>
+                    <td>{{ '%.2f'|format(confidence * 100) }}%</td>
+                    <td>
+                        <div class="progress" style="height: 22px;">
+                            <div class="progress-bar 
+                                {% if confidence > 0.7 %}bg-success
+                                {% elif confidence > 0.4 %}bg-warning
+                                {% else %}bg-danger{% endif %}" 
+                                role="progressbar" 
+                                style="width: {{ confidence * 100 }}{{ '%' }};"
+                                aria-valuenow="{{ confidence * 100 }}" 
+                                aria-valuemin="0" 
+                                aria-valuemax="100">
+                                {{ '%.1f'|format(confidence * 100) }}%
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<br><br>
+{% endblock %}

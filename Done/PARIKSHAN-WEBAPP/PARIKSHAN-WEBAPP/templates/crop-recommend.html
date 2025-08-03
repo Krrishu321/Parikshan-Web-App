@@ -1,0 +1,95 @@
+{% extends "index.html" %}
+{% block content %}
+
+<div class="container pt-5">
+    <h1 class="text-center" style="color: #32de14; font-size: 2rem;">
+        🌱 फसल सिफारिश प्रणाली (Crop Recommendation System)
+    </h1>
+    <p class="text-center pt-3" style="font-size: 1.1rem;">
+        "Confused about choosing the right crop? Just enter your soil or weather details and our AI will suggest the most suitable crop!"<br> 
+        (सही फसल चुनने में उलझन है? बस अपनी मिट्टी और मौसम का विवरण भरें और हमारा AI आपको सबसे उपयुक्त फसल सुझाएगा!)
+    </p>
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        
+        <!-- Image Section -->
+        <div class="col-md-5 d-flex align-items-center justify-content-center">
+            <div style="text-align: center;">
+                <h3 style="color: #228B22; font-weight: bold;">🌾 Better Soil, Better Crops!<br> (अच्छी मिट्टी, बेहतर फसल!)</h3>
+                <img src="./static/images/upload-img.jpg" 
+                    style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0px 0px 12px rgba(0, 0, 0, 0.3);">
+                <p style="color: #666; font-size: 14px; margin-top: 10px; font-style: italic;">
+                    "📌 सही जानकारी भरें और AI से सही फसल का सुझाव प्राप्त करें!<br>(Fill in correct details to get AI-based crop recommendations!)"
+                </p>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="col-md-7">
+            <form action="/crop-recommendation" method="POST" 
+                style="padding: 20px; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2); background-color: #f9f9f9;">
+
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    
+                    <!-- Nitrogen -->
+                    <label for="N">🧪 नाइट्रोजन (Nitrogen - N):</label>
+                    <input type="number" min="0" name="N" required placeholder="Enter nitrogen (mg/kg) - (नाइट्रोजन दर्ज करें)" 
+                        class="form-control">
+                    <small style="color: #777;">📌 Best Range: 20-100 mg/kg (Supports Leaf Growth) - (सर्वोत्तम सीमा: 20-100 mg/kg पत्तों की वृद्धि के लिए)</small>
+
+                    <!-- Phosphorus -->
+                    <label for="P">🔬 फॉस्फोरस (Phosphorus - P):</label>
+                    <input type="number" min="0" name="P" required placeholder="Enter phosphorus (mg/kg) - (फॉस्फोरस दर्ज करें)" 
+                        class="form-control">
+                    <small style="color: #777;">📌 Best Range: 10-50 mg/kg (Essential for Root Development) - (सर्वोत्तम सीमा: 10-50 mg/kg जड़ों के विकास के लिए)</small>
+
+                    <!-- Potassium -->
+                    <label for="K">🧂 पोटेशियम (Potassium - K):</label>
+                    <input type="number" min="0" name="K" required placeholder="Enter potassium (mg/kg) - (पोटेशियम दर्ज करें)" 
+                        class="form-control">
+                    <small style="color: #777;">📌 Best Range: 100-250 mg/kg (Improves Plant Strength) - (सर्वोत्तम सीमा: 100-250 mg/kg पौधे की मजबूती के लिए)</small>
+
+                    <!-- Soil Temperature -->
+                    <label for="temperature">🌡️ मिट्टी का तापमान (Soil Temperature - °C):</label>
+                    <input type="number" min="0" step="any" name="temperature" required 
+                        placeholder="Enter temperature (°C) - (तापमान दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 18-35°C for Crop Growth. (सर्वोत्तम सीमा: 18-35°C फसल की वृद्धि के लिए)</small>
+
+                    <!-- Soil Humidity -->
+                    <label for="humidity">💧 मिट्टी की नमी (Soil Humidity - %):</label>
+                    <input type="number" min="0" step="any" name="humidity" required 
+                        placeholder="Enter humidity (%) - (नमी दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 40-60% for Optimal Moisture. (सर्वोत्तम सीमा: 40-60% नमी के लिए)</small>
+
+                    <!-- Soil pH -->
+                    <label for="ph">⚖️ मिट्टी का pH स्तर (Soil pH Level):</label>
+                    <input type="number" min="0" step="any" name="ph" required 
+                        placeholder="Enter pH level - (pH दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 6.0-7.5 for Nutrient Absorption. (सर्वोत्तम सीमा: 6.0-7.5 पोषक तत्व अवशोषण के लिए)</small>
+
+                    <!-- Rainfall -->
+                    <label for="rainfall">🌧️ वर्षा की मात्रा (Rainfall Amount - mm):</label>
+                    <input type="number" min="0" step="any" name="rainfall" required 
+                        placeholder="Enter rainfall (mm) - (वर्षा दर्ज करें)" class="form-control">
+                    <small style="color: #777;">📌 Best Range: 250-1200 mm for Different Crops. (सर्वोत्तम सीमा: 250-1200 mm विभिन्न फसलों के लिए)</small>
+
+                    <!-- Submit Button -->
+                    <div class="text-center mt-3">
+                        <button type="submit" 
+                            style="padding: 12px 20px; font-size: 18px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s;"
+                            onmouseover="this.style.backgroundColor='#218838'; this.style.transform='scale(1.05)';"
+                            onmouseout="this.style.backgroundColor='#28a745'; this.style.transform='scale(1)';">
+                            🌾 AI द्वारा फसल सुझाव (AI Crop Suggestion)
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+        
+    </div>
+</div>
+
+{% endblock %}
